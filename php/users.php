@@ -1,0 +1,14 @@
+<?php
+    session_start();
+    include_once "config.php";
+    $outgoing_id = $_SESSION['unique_id'];
+    $sql = "SELECT * FROM users WHERE NOT unique_id = {$outgoing_id} ORDER BY LOWER(fname) ASC, LOWER(lname) ASC";
+    $query = mysqli_query($conn, $sql);
+    $output = "";
+    if(mysqli_num_rows($query) == 0){
+        $output .= "Aucun utilisateur n'est disponible pour discuter.";
+    }elseif(mysqli_num_rows($query) > 0){
+        include_once "data.php";
+    }
+    echo $output;
+?>

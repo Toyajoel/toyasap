@@ -1,0 +1,281 @@
+  /* Styles de base */
+  .discussion-title {
+    margin: 0 0 25px 59px; 
+    color: white;
+    font-style: italic;
+}
+
+.chat-box {
+    overflow-y: auto;
+}
+
+/* Styles des messages */
+.message {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.message.right {
+    justify-content: flex-end;
+}
+
+.message.left {
+    justify-content: flex-start;
+}
+
+.details {
+    max-width: 75%;
+    padding: 10px;
+    color: #fff;
+}
+
+/* Styles des bulles de message */
+.outgoing .details p {
+    background: #079f4e;
+    border-radius: 18px 18px 0 18px;
+}
+
+.incoming .details p {
+    background: #333;
+    border-radius: 18px 18px 18px 0;
+}
+
+/* Styles des images */
+.user-photo, .incoming img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.incoming img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.details img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 5px 0;
+}
+
+/* Timestamp */
+.timestamp {
+    font-size: 0.8em;
+    margin-left: 25px;
+    padding-bottom: 55px;
+    color: black;
+}
+
+/* Liens */
+.details a {
+    color: #079f4e;
+    text-decoration: none;
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #079f4e;
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+.details a:hover {
+    background-color: #079f4e;
+    color: white;
+}
+
+/* Enregistrement vocal */
+#voiceRecorder {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 20px;
+    padding: 10px 15px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    width: 80%;
+    max-width: 400px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+     margin: 10px 0;
+}
+
+.recorder-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-container {
+    height: 4px;
+    background: #f0f0f0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.recorder-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Boutons */
+.control-btn {
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+    margin-right:10px;
+}
+
+.delete-btn {
+    color: #ff3b30;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 59, 48, 0.1);
+    transform: scale(1.1);
+}
+
+.pause-btn {
+    color: #007aff;
+}
+
+.pause-btn:hover {
+    background: rgba(0, 122, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.send-btn {
+    background: #34c759;
+    color: white;
+}
+
+.send-btn:hover {
+    background: #248a3d;
+    transform: scale(1.1);
+}
+
+#timer {
+    font-family: monospace;
+    font-size: 14px;
+    color: #333;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Animation */
+#voiceButton.recording {
+    color: red !important;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+    100% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#voiceRecorder {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    display: none;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.recorder-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#voiceButton.recording {
+    color: red !important;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+#timer {
+    font-family: monospace;
+    min-width: 40px;
+    text-align: center;
+}
+
+#cancelButton, #sendButton {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#cancelButton {
+    color: #ff3b30;
+}
+
+#sendButton {
+    color: #25D366;
+}
+/* Notifications */
+.voice-notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.voice-notification.success {
+    background-color: #4CAF50;
+}
+
+.voice-notification.error {
+    background-color: #F44336;
+}
+
+.voice-notification.fade-out {
+    opacity: 0;
+}
